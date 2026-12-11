@@ -1,4 +1,4 @@
-"""Integration tests for the virtual machine."""
+""""Integration tests for the virtual machine."""
 
 import tempfile
 import unittest
@@ -20,7 +20,7 @@ class InterpreterTests(unittest.TestCase):
         dump = root / "dump.csv"
         source.write_text(text, encoding="utf-8")
         assemble(source, binary)
-        return execute(binary, dump, 100, 120)
+        return execute(binary, dump, 100, 300)
 
     def test_load_read_write(self):
         program = """LOAD_CONST,1,77
@@ -30,6 +30,26 @@ READ,3,0,2
 """
         memory = self.run_program(program)
         self.assertEqual(memory[100], 77)
+
+    def test_copy_array(self):
+        """Verify that three adjacent values are copied to a new range."""
+        program = """LOAD_CONST,1,200
+LOAD_CONST,2,210
+LOAD_CONST,3,111
+WRITE,0,1,3
+LOAD_CONST,3,222
+WRITE,1,1,3
+LOAD_CONST,3,333
+WRITE,2,1,3
+READ,4,0,1
+WRITE,0,2,4
+READ,4,1,1
+WRITE,1,2,4
+READ,4,2,1
+WRITE,2,2,4
+"""
+        memory = self.run_program(program)
+        self.assertEqual(memory[210:213], [111, 222, 333])
 
     def test_nine_element_vector(self):
         """Verify the required nine-element vector transformation."""
