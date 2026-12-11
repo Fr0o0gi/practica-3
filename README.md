@@ -66,9 +66,11 @@ python -m unittest discover -s tests -v
 
 Тесты проверяют четыре контрольные последовательности байтов из
 спецификации, переполнение полей, загрузку, чтение, запись и NOT.
+Файл `examples/specification.csv` содержит все четыре контрольные команды.
 
 ## Примеры
 
+- `examples/specification.csv` — четыре контрольные команды спецификации.
 - `examples/copy.csv` — копирование массива из трёх значений.
 - `examples/not_single.csv` — одиночная операция NOT.
 - `examples/not_vector9.csv` — поэлементное NOT для вектора из девяти
