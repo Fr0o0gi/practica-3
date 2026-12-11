@@ -1,4 +1,4 @@
-""""Integration tests for the virtual machine."""
+"""Integration tests for the virtual machine."""
 
 import tempfile
 import unittest
@@ -12,6 +12,7 @@ class InterpreterTests(unittest.TestCase):
     """Verify memory operations and vector inversion."""
 
     def run_program(self, text):
+        """Assemble and execute a temporary assembly program."""
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         root = Path(directory.name)
@@ -23,6 +24,7 @@ class InterpreterTests(unittest.TestCase):
         return execute(binary, dump, 100, 300)
 
     def test_load_read_write(self):
+        """Verify constant loading, memory writing, and memory reading."""
         program = """LOAD_CONST,1,77
 LOAD_CONST,2,100
 WRITE,0,2,1
@@ -65,6 +67,7 @@ WRITE,2,2,4
         self.assertEqual(memory[420:429], expected)
 
     def test_bitwise_not(self):
+        """Verify that the NOT result is stored in memory."""
         program = """LOAD_CONST,1,300
 LOAD_CONST,2,15
 NOT,3,2
