@@ -1,4 +1,4 @@
-""""Tests for instruction encoding and decoding."""
+"""Tests for instruction encoding and decoding."""
 
 import unittest
 
