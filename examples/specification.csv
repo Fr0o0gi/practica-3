@@ -1,0 +1,5 @@
+# Exact four instruction samples from the variant 23 specification.
+LOAD_CONST,13,676
+READ,28,807,16
+WRITE,468,18,3
+NOT,0,26
