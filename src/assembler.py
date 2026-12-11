@@ -44,7 +44,10 @@ def assemble(source: Path, output: Path, testing: bool = False) -> int:
     if testing:
         for name, args in program:
             print({"command": name, "fields": args})
-        print([list(item) for item in encoded])
+        byte_rows = [
+            [f"0x{byte:02X}" for byte in item] for item in encoded
+        ]
+        print(byte_rows)
     print(f"Assembled instructions: {len(encoded)}")
     return len(encoded)
 
