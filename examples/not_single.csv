@@ -1,0 +1,5 @@
+# Apply bitwise NOT to one value and store the result.
+LOAD_CONST,1,42
+NOT,2,1
+LOAD_CONST,3,300
+WRITE,0,3,2
